@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Water Purifier User Survey</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/6c8d6d8bd4.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f3f7fa;
+      margin: 0;
+      padding: 0;
+      color: #1a2232;
+    }
+    .container {
+      max-width: 750px;
+      margin: 32px auto;
+      padding: 24px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #114675;
+    }
+    form {
+      margin: 0;
+    }
+    .section-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(17, 70, 117, 0.08);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      font-size: 1.22em;
+      font-weight: 500;
+      margin-bottom: 16px;
+      color: #196f92;
+      gap: 0.7em;
+    }
+    .form-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .form-group {
+      flex: 1 1 250px;
+      min-width: 220px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+    }
+    .form-group label {
+      margin-bottom: 5px;
+      font-weight: 500;
+      color: #234569;
+    }
+    .form-group input[type="text"],
+    .form-group input[type="number"],
+    .form-group select,
+    .form-group textarea {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #bed2e3;
+      font-size: 1em;
+      background: #f6fafd;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #1178c6;
+      background: #f0f7fb;
+    }
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 2px;
+    }
+    .rating label {
+      margin: 0 2px 0 0;
+      font-weight: 500;
+      color: #234569;
+    }
+    .radio-group,
+    .checkbox-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .survey-submit {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 7px;
+      background: #1d8ac2;
+      color: #fff;
+      font-size: 1.15em;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .survey-submit:hover {
+      background: #196496;
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 8px;
+      }
+      .section-card {
+        padding: 15px 8px;
+      }
+      .form-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1><i class="fas fa-tint"></i> Water Purifier User Survey</h1>
+  <form id="water-purifier-survey">
+  
+    <!-- 1. Basic Info -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-user-check"></i> Basic Info
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="type">Purifier Type</label>
+          <select id="type" name="type" required>
+            <option value="">Select</option>
+            <option value="RO">RO</option>
+            <option value="UV">UV</option>
+            <option value="UF">UF</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="brand">Brand</label>
+          <input type="text" id="brand" name="brand" placeholder="e.g. Kent, Aquaguard" required>
+        </div>
+        <div class="form-group">
+          <label for="capacity">Capacity (Litres)</label>
+          <input type="number" id="capacity" name="capacity" min="1" max="100" placeholder="e.g. 8" required>
+        </div>
+        <div class="form-group">
+          <label for="source">Water Source</label>
+          <select id="source" name="source" required>
+            <option value="">Select</option>
+            <option value="Borewell">Borewell</option>
+            <option value="Corporation">Corporation</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="years">Years of Usage</label>
+          <input type="number" id="years" name="years" min="0" max="30" required>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Usage -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-clock"></i> Usage
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="consumption">Daily Water Consumption (Litres)</label>
+          <input type="number" id="consumption" name="consumption" min="1" max="100" required>
+        </div>
+        <div class="form-group">
+          <label for="users">Number of Users</label>
+          <input type="number" id="users" name="users" min="1" max="50" required>
+        </div>
+        <div class="form-group">
+          <label for="refill">Frequency of Refill</label>
+          <select id="refill" name="refill" required>
+            <option value="">Select</option>
+            <option value="Once a day">Once a day</option>
+            <option value="Twice a day">Twice a day</option>
+            <option value="As needed">As needed</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Performance -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-check-circle"></i> Performance
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Water Taste Satisfaction</label>
+          <div class="rating">
+            <label><i class="fas fa-star"></i></label>
+            <div class="radio-group">
+              <input type="radio" id="taste-1" name="taste" value="1" required><label for="taste-1">1</label>
+              <input type="radio" id="taste-2" name="taste" value="2"><label for="taste-2">2</label>
+              <input type="radio" id="taste-3" name="taste" value="3"><label for="taste-3">3</label>
+              <input type="radio" id="taste-4" name="taste" value="4"><label for="taste-4">4</label>
+              <input type="radio" id="taste-5" name="taste" value="5"><label for="taste-5">5</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Purification Effectiveness</label>
+          <div class="rating">
+            <label><i class="fas fa-shield-alt"></i></label>
+            <div class="radio-group">
+              <input type="radio" id="effect-1" name="effectiveness" value="1" required><label for="effect-1">1</label>
+              <input type="radio" id="effect-2" name="effectiveness" value="2"><label for="effect-2">2</label>
+              <input type="radio" id="effect-3" name="effectiveness" value="3"><label for="effect-3">3</label>
+              <input type="radio" id="effect-4" name="effectiveness" value="4"><label for="effect-4">4</label>
+              <input type="radio" id="effect-5" name="effectiveness" value="5"><label for="effect-5">5</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Flow Rate Satisfaction</label>
+          <div class="rating">
+            <label><i class="fas fa-tachometer-alt"></i></label>
+            <div class="radio-group">
+              <input type="radio" id="flow-1" name="flowrate" value="1" required><label for="flow-1">1</label>
+              <input type="radio" id="flow-2" name="flowrate" value="2"><label for="flow-2">2</label>
+              <input type="radio" id="flow-3" name="flowrate" value="3"><label for="flow-3">3</label>
+              <input type="radio" id="flow-4" name="flowrate" value="4"><label for="flow-4">4</label>
+              <input type="radio" id="flow-5" name="flowrate" value="5"><label for="flow-5">5</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Storage Adequacy</label>
+          <div class="rating">
+            <label><i class="fas fa-box-open"></i></label>
+            <div class="radio-group">
+              <input type="radio" id="storage-1" name="storage" value="1" required><label for="storage-1">1</label>
+              <input type="radio" id="storage-2" name="storage" value="2"><label for="storage-2">2</label>
+              <input type="radio" id="storage-3" name="storage" value="3"><label for="storage-3">3</label>
+              <input type="radio" id="storage-4" name="storage" value="4"><label for="storage-4">4</label>
+              <input type="radio" id="storage-5" name="storage" value="5"><label for="storage-5">5</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Maintenance -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-tools"></i> Maintenance
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="filter">Filter Replacement Frequency (months)</label>
+          <input type="number" id="filter" name="filter" min="1" max="24" required>
+        </div>
+        <div class="form-group">
+          <label for="maintenance-cost">Cost of Maintenance (₹/year)</label>
+          <input type="number" id="maintenance-cost" name="maintenance_cost" min="0" step="1" required>
+        </div>
+        <div class="form-group">
+          <label for="service-quality">Service Quality</label>
+          <select id="service-quality" name="service_quality" required>
+            <option value="">Select</option>
+            <option>Excellent</option>
+            <option>Good</option>
+            <option>Average</option>
+            <option>Poor</option>
+            <option>Very Poor</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Issues -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-exclamation-triangle"></i> Issues
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Any leakage?</label>
+          <div class="radio-group">
+            <input type="radio" id="leakage-yes" name="leakage" value="Yes" required><label for="leakage-yes">Yes</label>
+            <input type="radio" id="leakage-no" name="leakage" value="No"><label for="leakage-no">No</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Water wastage concerns?</label>
+          <div class="radio-group">
+            <input type="radio" id="wastage-yes" name="wastage" value="Yes" required><label for="wastage-yes">Yes</label>
+            <input type="radio" id="wastage-no" name="wastage" value="No"><label for="wastage-no">No</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Breakdowns in last year?</label>
+          <div class="radio-group">
+            <input type="radio" id="breakdown-yes" name="breakdown" value="Yes" required><label for="breakdown-yes">Yes</label>
+            <input type="radio" id="breakdown-no" name="breakdown" value="No"><label for="breakdown-no">No</label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label for="other-issues">Other issues (if any)</label>
+        <textarea id="other-issues" name="other_issues" rows="2" placeholder="Describe any other issues..."></textarea>
+      </div>
+    </div>
+
+    <!-- 6. Feedback -->
+    <div class="section-card">
+      <div class="section-header">
+        <i class="fas fa-comment-dots"></i> Feedback
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Overall Satisfaction</label>
+          <div class="rating">
+            <label><i class="fas fa-smile"></i></label>
+            <div class="radio-group">
+              <input type="radio" id="satisfied-1" name="satisfaction" value="1" required><label for="satisfied-1">1</label>
+              <input type="radio" id="satisfied-2" name="satisfaction" value="2"><label for="satisfied-2">2</label>
+              <input type="radio" id="satisfied-3" name="satisfaction" value="3"><label for="satisfied-3">3</label>
+              <input type="radio" id="satisfied-4" name="satisfaction" value="4"><label for="satisfied-4">4</label>
+              <input type="radio" id="satisfied-5" name="satisfaction" value="5"><label for="satisfied-5">5</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Trust in water quality?</label>
+          <div class="radio-group">
+            <input type="radio" id="trust-yes" name="trust" value="Yes" required><label for="trust-yes">Yes</label>
+            <input type="radio" id="trust-no" name="trust" value="No"><label for="trust-no">No</label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="improvements">Improvements needed</label>
+        <textarea id="improvements" name="improvements" rows="3" placeholder="Your suggestions..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="additional-feedback">Any additional comments or feedback?</label>
+        <textarea id="additional-feedback" name="additional_feedback" rows="3" placeholder="Share your thoughts..."></textarea>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="survey-submit">
+      <i class="fas fa-paper-plane"></i> Submit Survey
+    </button>
+
+  </form>
+</div>
+</body>
+<script>
+  (function () {
+    const form = document.getElementById('water-purifier-survey');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+      // Keep this page static: just validate and redirect.
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      window.location.assign('thank-you.html');
+    });
+  })();
+</script>
+</html>
